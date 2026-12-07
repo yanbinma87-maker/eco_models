@@ -1,0 +1,16 @@
+I want to build an animation to show how money flows in the world by analyzing macro economy numbers publically available. 
+The animation will visualize the following features I can think of. However, feel free to suggest other categories that may capture more or better of the world economy. 
+
+The basic human needs: food, clothing, shelter, tranportation
+The add-ons: communication, education, entertainment, medical
+The society: government, military, infrastructure, raw material
+
+for each category we identify, we will show the money spent in that category, and money spent by that category on other categories (e.g. food industry may spend on machinary, everyone may spend on education)
+we will try to animate using one year's span, to see how money is flowing between different categories. 
+
+The UI can be a grid where each grid cell may represent a different type of model, but all will be animated based on the same time line. 
+for example, one model can be as described above; the 2nd model can be the import/export model between major economies in the world. 
+
+Please have a separate download function to download publically available and free data from the internet. Please have a settings 
+menu item so that I can download again to refresh the data. we will show the time line of the data we have downloaded on the same screen, as well as data source. 
+The settings menu item can include other features, to be added. 
