@@ -2,14 +2,44 @@
 
 An animated desktop app (Python + PySide6) that shows how money moves through the world economy. It uses free public data.
 
-## Run
+## Setup on a new computer
+
+You need **Python 3.10 or newer** ([python.org](https://www.python.org/downloads/); on Windows, tick *Add Python to PATH* during installation) and **Git**.
+
+**Windows** (Command Prompt or PowerShell):
 
 ```
-.venv\Scripts\python -m world_macro          # the app
+git clone https://github.com/yanbinma87-maker/eco_models.git
+cd eco_models
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python -m world_macro
+```
+
+**macOS / Linux**:
+
+```
+git clone https://github.com/yanbinma87-maker/eco_models.git
+cd eco_models
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python -m world_macro
+```
+
+The `.venv` folder holds the installed packages (about 250 MB). It is not part of the repository, so every computer creates its own with the steps above.
+
+The repository already contains downloaded data in `data/`, so the app works straight away. To get the latest figures, use **Settings ▸ Download / refresh data…**. This needs an internet connection and takes about 2 minutes.
+
+## Run
+
+Once set up, start the app from the project folder (on macOS/Linux use `.venv/bin/` instead of `.venv\Scripts\`):
+
+```
+.venv\Scripts\python -m world_macro           # the app
 .venv\Scripts\python -m world_macro.download  # (optional) download data from the command line
 ```
 
-To set it up from scratch: `python -m venv .venv`, then `.venv\Scripts\pip install -r requirements.txt`.
+To get the latest code on a computer that is already set up, run `git pull`. If `requirements.txt` changed, run the `pip install` line again.
 
 ## Screen
 
@@ -44,5 +74,4 @@ Under the timeline there is a strip that shows which years each dataset covers (
 
 ## Adding a model
 
-Subclass `ModelView` (`world_macro/ui/views/base.py`), implement `paint_model(painter, rect)` using `self.t` (year as a float) and `self.clock` (seconds, for particles), and register the class in `world_macro/ui/views/__init__.py`.
-"# eco_models" 
+Subclass `ModelView` (`world_macro/ui/views/base.py`), implement `paint_model(painter, rect)` using `self.t` (year as a float) and `self.clock` (seconds, for particles), and register the class in `world_macro/ui/views/__init__.py`. 
